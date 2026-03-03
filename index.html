@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>15 NotebookLM Prompts สำหรับทีม Sales &amp; Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#0a0a0f;--bg2:#0f0f1a;--bgc:#12121f;--bgh:#181828;
+--glass:rgba(255,255,255,0.04);--b:rgba(255,255,255,0.08);--bb:rgba(255,255,255,0.15);
+--cyan:#00f5ff;--purple:#b44fff;--green:#39ff14;--pink:#ff2d78;--orange:#ff8c00;--yellow:#ffe600;
+--t1:#f0f0ff;--t2:#a0a0c0;--t3:#606080;
+--fth:'Sarabun',sans-serif;--fen:'Inter',sans-serif;
+--r1:8px;--r2:12px;--r3:20px;--r4:28px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fth);background:var(--bg);color:var(--t1);line-height:1.7;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--purple);border-radius:3px}
+
+/* BG */
+.bgrid{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(0,245,255,0.03)1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,0.03)1px,transparent 1px);
+background-size:50px 50px;animation:gm 20s linear infinite}
+@keyframes gm{0%{transform:translateY(0)}100%{transform:translateY(50px)}}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
+.o1{width:600px;height:600px;background:rgba(0,245,255,0.06);top:-200px;left:-200px;animation:of 15s ease-in-out infinite}
+.o2{width:500px;height:500px;background:rgba(180,79,255,0.06);bottom:-200px;right:-200px;animation:of 18s ease-in-out infinite reverse}
+.o3{width:400px;height:400px;background:rgba(57,255,20,0.04);top:50%;left:50%;transform:translate(-50%,-50%);animation:of 12s ease-in-out infinite}
+@keyframes of{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+.o3{animation:of3 12s ease-in-out infinite}
+@keyframes of3{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,calc(-50% - 30px)) scale(1.05)}}
+
+/* LAYOUT */
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+/* PROGRESS */
+#prog{position:fixed;top:0;left:0;height:2px;z-index:999;background:linear-gradient(90deg,var(--cyan),var(--purple));width:0;transition:width .1s}
+
+/* HERO */
+.hero{position:relative;z-index:1;padding:80px 0 60px;text-align:center;border-bottom:1px solid var(--b)}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,245,255,0.1);border:1px solid rgba(0,245,255,0.3);color:var(--cyan);padding:6px 16px;border-radius:100px;font-size:13px;font-weight:600;letter-spacing:1px;margin-bottom:24px;text-transform:uppercase;box-shadow:0 0 20px rgba(0,245,255,0.3)}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;line-height:1.2;margin-bottom:16px;background:linear-gradient(135deg,var(--cyan) 0%,var(--purple) 50%,var(--pink) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(1rem,2vw,1.2rem);color:var(--t2);max-width:600px;margin:0 auto 32px}
+.stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-top:40px}
+.sn{font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sl{font-size:.85rem;color:var(--t3);margin-top:4px}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--b);padding:12px 0}
+.nav-in{display:flex;align-items:center;gap:10px;overflow-x:auto;padding:4px 0;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nlogo{font-weight:800;font-size:1rem;white-space:nowrap;color:var(--cyan);margin-right:8px;flex-shrink:0;font-family:var(--fen)}
+.nb{flex-shrink:0;padding:6px 14px;border-radius:100px;border:1px solid var(--b);background:var(--glass);color:var(--t2);font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap;font-family:var(--fth);text-decoration:none;display:inline-block}
+.nb:hover,.nb.active{border-color:var(--cyan);color:var(--cyan);background:rgba(0,245,255,0.08)}
+
+/* SECTIONS */
+.sec{padding:60px 0;position:relative;z-index:1}
+.sh{text-align:center;margin-bottom:48px}
+.stag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+.stitle{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;margin-bottom:12px}
+.sdesc{color:var(--t2);max-width:600px;margin:0 auto}
+
+/* QUICKSTART */
+.qsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.qsc{background:var(--bgc);border:1px solid var(--b);border-radius:var(--r3);padding:28px 24px;transition:all .3s;position:relative;overflow:hidden}
+.qsc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--purple));opacity:0;transition:opacity .3s}
+.qsc:hover{border-color:var(--bb);transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.qsc:hover::before{opacity:1}
+.qsn{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;margin-bottom:16px;color:#000;font-family:var(--fen)}
+.qsc h3{font-size:1rem;font-weight:700;margin-bottom:8px}
+.qsc p{font-size:.875rem;color:var(--t2)}
+
+/* FILTER */
+.fbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:32px}
+.si{flex:1;min-width:200px;padding:10px 16px;background:var(--bgc);border:1px solid var(--b);border-radius:var(--r2);color:var(--t1);font-size:.9rem;font-family:var(--fth);outline:none;transition:border-color .2s}
+.si:focus{border-color:var(--cyan)}
+.si::placeholder{color:var(--t3)}
+.fb{padding:10px 18px;border-radius:var(--r2);border:1px solid var(--b);background:var(--bgc);color:var(--t2);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--fth)}
+.fb:hover,.fb.active{border-color:var(--cyan);color:var(--cyan);background:rgba(0,245,255,0.08)}
+
+/* PROMPT CARDS */
+.pg{display:flex;flex-direction:column;gap:32px}
+.pc{background:var(--bgc);border:1px solid var(--b);border-radius:var(--r4);overflow:hidden;transition:all .3s;box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.pc:hover{border-color:var(--bb);box-shadow:0 16px 48px rgba(0,0,0,.6)}
+.ph{padding:28px 32px 24px;display:flex;align-items:flex-start;gap:20px;border-bottom:1px solid var(--b);position:relative;overflow:hidden}
+.ph::after{content:'';position:absolute;top:0;right:0;width:200px;height:100%;pointer-events:none;background:radial-gradient(ellipse at right,var(--ac,rgba(0,245,255,0.08)),transparent 70%)}
+.pn{flex-shrink:0;width:52px;height:52px;border-radius:var(--r2);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;font-family:var(--fen);background:var(--ab,rgba(0,245,255,0.15));color:var(--ac,var(--cyan));border:1px solid var(--abr,rgba(0,245,255,0.3))}
+.ptw{flex:1}
+.pen{font-size:1.3rem;font-weight:800;font-family:var(--fen);color:var(--t1);margin-bottom:4px}
+.pth{font-size:1rem;font-weight:600;color:var(--t2)}
+.pcat{flex-shrink:0;padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--ab,rgba(0,245,255,0.1));color:var(--ac,var(--cyan));border:1px solid var(--abr,rgba(0,245,255,0.2));font-family:var(--fen)}
+.pb{padding:28px 32px;display:grid;gap:24px}
+.ltag{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--t3);margin-bottom:10px}
+.ltag::before{content:'';width:16px;height:1px;background:currentColor}
+.ufiles{display:flex;flex-wrap:wrap;gap:8px}
+.fc{display:flex;align-items:center;gap:6px;background:rgba(255,140,0,0.1);border:1px solid rgba(255,140,0,0.3);color:var(--orange);padding:6px 12px;border-radius:100px;font-size:12px;font-weight:600}
+.fc::before{content:'📎';font-size:11px}
+.ptabs{display:flex;gap:4px;margin-bottom:12px}
+.tbn{padding:6px 16px;border-radius:var(--r1);border:1px solid var(--b);background:transparent;color:var(--t3);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--fth)}
+.tbn.active{background:rgba(0,245,255,0.1);border-color:rgba(0,245,255,0.4);color:var(--cyan)}
+.tc{display:none}.tc.active{display:block}
+.pbox{background:rgba(0,0,0,0.4);border:1px solid var(--b);border-radius:var(--r2);padding:20px 24px;font-size:.9rem;line-height:1.8;color:var(--t2);position:relative;font-family:var(--fen)}
+.pbox.th{font-family:var(--fth)}
+.cpb{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;background:rgba(0,245,255,0.1);border:1px solid rgba(0,245,255,0.3);color:var(--cyan);padding:6px 14px;border-radius:var(--r1);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--fth)}
+.cpb:hover{background:rgba(0,245,255,0.2);transform:scale(1.05)}
+.cpb.copied{background:rgba(57,255,20,0.15);border-color:rgba(57,255,20,0.4);color:var(--green)}
+.cpb svg{width:14px;height:14px}
+.ucb{background:rgba(57,255,20,0.06);border:1px solid rgba(57,255,20,0.2);border-radius:var(--r2);padding:16px 20px;display:flex;gap:12px;align-items:flex-start}
+.uci{font-size:1.3rem;flex-shrink:0;margin-top:2px}
+.uct{font-size:.9rem;color:#a0e0a0;line-height:1.7}
+.tipb{background:rgba(180,79,255,0.06);border:1px solid rgba(180,79,255,0.2);border-radius:var(--r2);padding:16px 20px}
+.tipt{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--purple);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.tipt::before{content:'💡'}
+.tipl{list-style:none;display:flex;flex-direction:column;gap:6px}
+.tipl li{font-size:.875rem;color:#c0a0e0;padding-left:16px;position:relative}
+.tipl li::before{content:'›';position:absolute;left:0;color:var(--purple);font-weight:700}
+
+/* COLOR VARIANTS */
+.cc{--ac:var(--cyan);--ab:rgba(0,245,255,0.1);--abr:rgba(0,245,255,0.3)}
+.cp{--ac:var(--purple);--ab:rgba(180,79,255,0.1);--abr:rgba(180,79,255,0.3)}
+.cg{--ac:var(--green);--ab:rgba(57,255,20,0.1);--abr:rgba(57,255,20,0.3)}
+.cpk{--ac:var(--pink);--ab:rgba(255,45,120,0.1);--abr:rgba(255,45,120,0.3)}
+.co{--ac:var(--orange);--ab:rgba(255,140,0,0.1);--abr:rgba(255,140,0,0.3)}
+.cy{--ac:var(--yellow);--ab:rgba(255,230,0,0.1);--abr:rgba(255,230,0,0.3)}
+
+/* PRO TIPS */
+.ptg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.ptc{background:var(--bgc);border:1px solid var(--b);border-radius:var(--r3);padding:24px;transition:all .3s}
+.ptc:hover{border-color:rgba(255,230,0,0.3);transform:translateY(-3px)}
+.ptic{font-size:2rem;margin-bottom:12px}
+.ptc h3{font-size:1rem;font-weight:700;margin-bottom:8px;color:var(--yellow)}
+.ptc p{font-size:.875rem;color:var(--t2);line-height:1.7}
+
+/* BONUS */
+.bog{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.boc{background:var(--bgc);border-radius:var(--r4);overflow:hidden;border:1px solid var(--b);transition:all .3s}
+.boc:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.boh{padding:28px;background:linear-gradient(135deg,rgba(0,245,255,0.1),rgba(180,79,255,0.1));border-bottom:1px solid var(--b)}
+.boh h3{font-size:1.2rem;font-weight:800;margin-bottom:6px}
+.boh p{font-size:.875rem;color:var(--t2)}
+.bob{padding:24px}
+.bos{display:flex;flex-direction:column;gap:12px}
+.bost{display:flex;gap:12px;align-items:flex-start}
+.bosn{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:rgba(0,245,255,0.15);border:1px solid rgba(0,245,255,0.3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--cyan);font-family:var(--fen)}
+.bost p{font-size:.875rem;color:var(--t2);line-height:1.6}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--b);padding:40px 0;text-align:center;position:relative;z-index:1}
+.flogo{font-size:1.5rem;font-weight:800;font-family:var(--fen);background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+.footer p{color:var(--t3);font-size:.875rem}
+
+/* DIVIDER */
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--b),transparent)}
+
+/* BACK TOP */
+.bt{position:fixed;bottom:32px;right:32px;z-index:200;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 20px rgba(0,245,255,0.4);transition:all .3s;border:none;color:#000;font-size:1.2rem;opacity:0;pointer-events:none}
+.bt.vis{opacity:1;pointer-events:all}
+.bt:hover{transform:translateY(-4px) scale(1.1)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.hero{padding:60px 0 40px}.stats{gap:24px}
+.ph{flex-wrap:wrap;padding:20px}.pb{padding:20px}
+.pcat{display:none}.cpb span{display:none}
+}
+@media(max-width:480px){
+.wrap{padding:0 16px}.pn{width:42px;height:42px;font-size:1.1rem}.pen{font-size:1.1rem}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="bgrid"></div>
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+<div class="orb o3"></div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+<div class="wrap">
+<div class="badge">⚡ NotebookLM Power Prompts</div>
+<h1>15 NotebookLM Prompts<br/>สำหรับทีม Sales &amp; Marketing</h1>
+<p class="hero-sub">คอลเลกชันพรอมต์ระดับมืออาชีพ ช่วยให้ทีมขายและการตลาดทำงานได้เร็วขึ้น 10 เท่า ด้วย AI</p>
+<div class="stats">
+<div><div class="sn">15</div><div class="sl">Prompts พร้อมใช้</div></div>
+<div><div class="sn">EN+TH</div><div class="sl">สองภาษา</div></div>
+<div><div class="sn">∞</div><div class="sl">Use Cases</div></div>
+<div><div class="sn">1-Click</div><div class="sl">Copy Prompt</div></div>
+</div>
+</div>
+</section>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+<div class="wrap">
+<div class="nav-in">
+<span class="nlogo">NLM Prompts</span>
+<a class="nb" href="#quickstart">Quick Start</a>
+<a class="nb" href="#prompts">15 Prompts</a>
+<a class="nb" href="#protips">Pro Tips</a>
+<a class="nb" href="#bonus">Bonus</a>
+<a class="nb" href="#p1">1.Objection</a>
+<a class="nb" href="#p2">2.Battlecard</a>
+<a class="nb" href="#p3">3.Discovery</a>
+<a class="nb" href="#p4">4.Pitch Deck</a>
+<a class="nb" href="#p5">5.Closing</a>
+<a class="nb" href="#p6">6.Value Prop</a>
+<a class="nb" href="#p7">7.Follow-up</a>
+<a class="nb" href="#p8">8.Gatekeeper</a>
+<a class="nb" href="#p9">9.Pricing</a>
+<a class="nb" href="#p10">10.Roleplay</a>
+<a class="nb" href="#p11">11.Risk Audit</a>
+<a class="nb" href="#p12">12.Social Proof</a>
+<a class="nb" href="#p13">13.Exec Summary</a>
+<a class="nb" href="#p14">14.Upsell</a>
+<a class="nb" href="#p15">15.Handover</a>
+</div>
+</div>
+</nav>
+
+<!-- QUICK START -->
+<section class="sec" id="quickstart">
+<div class="wrap">
+<div class="sh">
+<div class="stag">Quick Start Guide</div>
+<h2 class="stitle">เริ่มต้นใช้งานใน 4 ขั้นตอน</h2>
+<p class="sdesc">ไม่ต้องมีความรู้ด้าน AI ก็ใช้ได้ทันที ทำตามขั้นตอนนี้แล้วเห็นผลใน 5 นาที</p>
+</div>
+<div class="qsg">
+<div class="qsc"><div class="qsn">1</div><h3>เปิด NotebookLM</h3><p>ไปที่ <strong style="color:var(--cyan)">notebooklm.google.com</strong> แล้วสร้าง Notebook ใหม่สำหรับแต่ละโปรเจกต์</p></div>
+<div class="qsc"><div class="qsn">2</div><h3>อัปโหลดไฟล์</h3><p>อัปโหลดเอกสารที่ระบุในแต่ละพรอมต์ เช่น PDF, Google Docs, หรือ Slides ลงใน Sources</p></div>
+<div class="qsc"><div class="qsn">3</div><h3>คัดลอกพรอมต์</h3><p>กดปุ่ม <strong style="color:var(--cyan)">Copy</strong> ที่พรอมต์ที่ต้องการ แล้ววางในช่อง Chat ของ NotebookLM</p></div>
+<div class="qsc"><div class="qsn">4</div><h3>ปรับแต่งผลลัพธ์</h3><p>รับผลลัพธ์แล้ว Follow-up ด้วยคำถามเพิ่มเติม หรือขอให้ปรับ format ตามที่ต้องการ</p></div>
+</div>
+</div>
+</section>
+
+<div class="div"></div>
+
+<!-- PROMPTS -->
+<section class="sec" id="prompts" style="padding-bottom:80px">
+<div class="wrap">
+<div class="sh">
+<div class="stag">15 Power Prompts</div>
+<h2 class="stitle">พรอมต์ครบ 15 ข้อ</h2>
+<p class="sdesc">แต่ละพรอมต์มีทั้งภาษาอังกฤษและภาษาไทย พร้อม Use Case และเคล็ดลับการใช้งาน</p>
+</div>
+<div class="fbar">
+<input class="si" type="text" id="searchInput" placeholder="🔍 ค้นหาพรอมต์..." oninput="filterPrompts()"/>
+<button class="fb active" onclick="filterAll(this)">ทั้งหมด</button>
+<button class="fb" onclick="filterCat('sales',this)">Sales</button>
+<button class="fb" onclick="filterCat('marketing',this)">Marketing</button>
+<button class="fb" onclick="filterCat('strategy',this)">Strategy</button>
+</div>
+<div class="pg" id="pg">
+
+<!-- 1 -->
+<div class="pc cc" id="p1" data-cat="sales" data-kw="objection rebuttal โต้แย้ง คำตอบ">
+<div class="ph"><div class="pn">01</div><div class="ptw"><div class="pen">Objection Rebuttal Generator</div><div class="pth">สร้างคำตอบโต้ข้อโต้แย้ง</div></div><div class="pcat">Sales</div></div>
+<div class="pb">
+<div><div class="ltag">ไฟล์ที่ต้องอัปโหลด</div><div class="ufiles"><span class="fc">Sales FAQ</span><span class="fc">Product Docs</span></div></div>
+<div>
+<div class="ltag">พรอมต์</div>
+<div class="ptabs"><button class="tbn active" onclick="swTab(this,'t1en')">🇺🇸 English</button><button class="tbn" onclick="swTab(this,'t1th')">🇹🇭 ภาษาไทย</button></div>
+<div class="tc active" id="t1en"><div class="pbox" id="b1en">"From my uploaded files, list the top 10 objections customers raise most often. For each one, write a confident 2-sentence rebuttal that first acknowledges the concern, then redirects to our core value. Format everything as a clean reference table."<button class="cpb" onclick="cp('b1en',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+<div class="tc" id="t1th"><div class="pbox th" id="b1th">"จากไฟล์ที่ฉันอัปโหลด ให้ระบุข้อโต้แย้ง 10 อันดับแรกที่ลูกค้ามักหยิบยกขึ้นมาบ่อยที่สุด สำหรับแต่ละข้อ ให้เขียนคำตอบโต้ 2 ประโยคที่มั่นใจ โดยเริ่มจากการรับรู้ความกังวลของลูกค้า แล้วนำไปสู่คุณค่าหลักของเรา จัดรูปแบบทั้งหมดเป็นตารางอ้างอิงที่ดูสะอาดตา"<button class="cpb" onclick="cp('b1th',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+</div>
+<div class="ucb"><div class="uci">💼</div><div class="uct"><strong>Use Case:</strong> ทีมเซลล์เปิดตารางตอบลูกค้าที่บอก "แพงไป" หรือ "ยังไม่พร้อม" ใน LINE/แชทได้ทันที ไม่ต้องคิดเองทุกครั้ง</div></div>
+<div class="tipb"><div class="tipt">เคล็ดลับการใช้งาน</div><ul class="tipl"><li>อัปโหลด FAQ ที่อัปเดตล่าสุดเสมอ เพื่อให้คำตอบตรงกับสถานการณ์ปัจจุบัน</li><li>ขอให้ AI จัดเรียงข้อโต้แย้งตาม "ความถี่" หรือ "ความรุนแรง" เพื่อ prioritize</li><li>ปรับ tone ของคำตอบโต้ให้เหมาะกับแต่ละช่องทาง เช่น formal สำหรับ email, casual สำหรับ LINE</li></ul></div>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="pc cp" id="p2" data-cat="strategy" data-kw="competitive battlecard คู่แข่ง เปรียบเทียบ">
+<div class="ph"><div class="pn">02</div><div class="ptw"><div class="pen">Competitive Battlecard</div><div class="pth">การ์ดเทียบคู่แข่ง</div></div><div class="pcat">Strategy</div></div>
+<div class="pb">
+<div><div class="ltag">ไฟล์ที่ต้องอัปโหลด</div><div class="ufiles"><span class="fc">Your Product Info</span><span class="fc">Competitor Website</span></div></div>
+<div>
+<div class="ltag">พรอมต์</div>
+<div class="ptabs"><button class="tbn active" onclick="swTab(this,'t2en')">🇺🇸 English</button><button class="tbn" onclick="swTab(this,'t2th')">🇹🇭 ภาษาไทย</button></div>
+<div class="tc active" id="t2en"><div class="pbox" id="b2en">"Compare my product with the competitor data I uploaded. Build a battlecard: Feature | Us | Them. Highlight our 3 strongest wins. Then give me a script for areas where they appear stronger - how do I redirect?"<button class="cpb" onclick="cp('b2en',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+<div class="tc" id="t2th"><div class="pbox th" id="b2th">"เปรียบเทียบผลิตภัณฑ์ของฉันกับข้อมูลคู่แข่งที่อัปโหลด สร้าง battlecard ในรูปแบบ: ฟีเจอร์ | เรา | พวกเขา เน้นจุดแข็ง 3 อันดับแรกที่เราชนะ จากนั้นให้สคริปต์สำหรับพื้นที่ที่พวกเขาดูแข็งแกร่งกว่า — ฉันจะเปลี่ยนทิศทางการสนทนาได้อย่างไร?"<button class="cpb" onclick="cp('b2th',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+</div>
+<div class="ucb"><div class="uci">⚔️</div><div class="uct"><strong>Use Case:</strong> เซลล์ใช้ตอนลูกค้าเอ่ยชื่อคู่แข่ง สามารถเทียบให้เห็นจุดแข็งของเราทันที และมีสคริปต์รับมือจุดอ่อนพร้อมแล้ว</div></div>
+<div class="tipb"><div class="tipt">เคล็ดลับการใช้งาน</div><ul class="tipl"><li>อัปโหลดหน้าเว็บคู่แข่งโดยบันทึกเป็น PDF หรือ copy ข้อความมาใส่ใน Google Doc</li><li>ขอให้ AI สร้าง battlecard แยกสำหรับคู่แข่งแต่ละราย เพื่อความแม่นยำ</li><li>อัปเดต battlecard ทุกไตรมาสเมื่อคู่แข่งออกฟีเจอร์ใหม่</li></ul></div>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="pc cg" id="p3" data-cat="sales" data-kw="discovery call script สคริปต์ SPIN">
+<div class="ph"><div class="pn">03</div><div class="ptw"><div class="pen">Discovery Call Script</div><div class="pth">สคริปต์สำรวจความต้องการ</div></div><div class="pcat">Sales</div></div>
+<div class="pb">
+<div><div class="ltag">ไฟล์ที่ต้องอัปโหลด</div><div class="ufiles"><span class="fc">Buyer Persona</span><span class="fc">Product Use Cases</span></div></div>
+<div>
+<div class="ltag">พรอมต์</div>
+<div class="ptabs"><button class="tbn active" onclick="swTab(this,'t3en')">🇺🇸 English</button><button class="tbn" onclick="swTab(this,'t3th')">🇹🇭 ภาษาไทย</button></div>
+<div class="tc active" id="t3en"><div class="pbox" id="b3en">"Using SPIN Selling, write a 10-question discovery script for our ideal buyer. Focus on Implication and Need-Payoff questions that make the prospect feel the cost of NOT solving this problem - before I pitch anything."<button class="cpb" onclick="cp('b3en',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+<div class="tc" id="t3th"><div class="pbox th" id="b3th">"โดยใช้เทคนิค SPIN Selling เขียนสคริปต์สำรวจความต้องการ 10 คำถามสำหรับผู้ซื้อในอุดมคติของเรา เน้นคำถามแบบ Implication และ Need-Payoff ที่ทำให้ prospect รู้สึกถึงต้นทุนของการ 'ไม่แก้ปัญหา' นี้ — ก่อนที่ฉันจะ pitch อะไรเลย"<button class="cpb" onclick="cp('b3th',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+</div>
+<div class="ucb"><div class="uci">📞</div><div class="uct"><strong>Use Case:</strong> เซลล์ใหม่ใช้สคริปต์นี้โทรหา lead ได้ทันทีโดยไม่ต้องเขียนเอง ลดเวลาเตรียมตัวจาก 2 ชั่วโมงเหลือ 5 นาที</div></div>
+<div class="tipb"><div class="tipt">เคล็ดลับการใช้งาน</div><ul class="tipl"><li>ระบุ Industry ของ buyer ใน persona ให้ชัดเจน เพื่อให้คำถามตรงบริบท</li><li>ขอให้ AI เพิ่ม "follow-up probe" สำหรับแต่ละคำถาม เผื่อลูกค้าตอบสั้น</li><li>ทดสอบสคริปต์กับ Prompt #10 (Roleplay Simulator) ก่อนโทรจริง</li></ul></div>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="pc cpk" id="p4" data-cat="sales" data-kw="pitch deck slide outline โครงสไลด์">
+<div class="ph"><div class="pn">04</div><div class="ptw"><div class="pen">Personalized Pitch Deck Outline</div><div class="pth">โครงสไลด์เฉพาะลูกค้า</div></div><div class="pcat">Sales</div></div>
+<div class="pb">
+<div><div class="ltag">ไฟล์ที่ต้องอัปโหลด</div><div class="ufiles"><span class="fc">Client Meeting Notes</span></div></div>
+<div>
+<div class="ltag">พรอมต์</div>
+<div class="ptabs"><button class="tbn active" onclick="swTab(this,'t4en')">🇺🇸 English</button><button class="tbn" onclick="swTab(this,'t4th')">🇹🇭 ภาษาไทย</button></div>
+<div class="tc active" id="t4en"><div class="pbox" id="b4en">"From these meeting notes, find the prospect's top 3 pain points. Build a 7-slide pitch outline - each slide addresses one problem tied to one specific feature. Give me a suggested opening line for every single slide."<button class="cpb" onclick="cp('b4en',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+<div class="tc" id="t4th"><div class="pbox th" id="b4th">"จากบันทึกการประชุมเหล่านี้ ให้ค้นหา pain point 3 อันดับแรกของ prospect สร้างโครงสไลด์ pitch 7 สไลด์ — แต่ละสไลด์แก้ปัญหาหนึ่งข้อที่เชื่อมกับฟีเจอร์เฉพาะหนึ่งอย่าง และให้ประโยคเปิดที่แนะนำสำหรับทุกสไลด์"<button class="cpb" onclick="cp('b4th',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+</div>
+<div class="ucb"><div class="uci">🎯</div><div class="uct"><strong>Use Case:</strong> หลัง Zoom กับลูกค้า ใส่ transcript แล้วได้โครงเด็คที่ตรงใจเป๊ะ export เป็น PPTX ได้เลย ประหยัดเวลาทำสไลด์ 3-4 ชั่วโมง</div></div>
+<div class="tipb"><div class="tipt">เคล็ดลับการใช้งาน</div><ul class="tipl"><li>อัปโหลด transcript จาก Zoom หรือ Google Meet ได้โดยตรง (บันทึกเป็น .txt หรือ .doc)</li><li>ขอให้ AI ระบุ "quote ที่ลูกค้าพูด" ในแต่ละ pain point เพื่อใช้เป็น social proof</li><li>ขอเวอร์ชัน 5 สไลด์ (สำหรับ C-Suite) และ 10 สไลด์ (สำหรับทีม technical) แยกกัน</li></ul></div>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="pc co" id="p5" data-cat="sales" data-kw="closing technique ปิดการขาย">
+<div class="ph"><div class="pn">05</div><div class="ptw"><div class="pen">Closing Technique Matcher</div><div class="pth">จับคู่เทคนิคปิดการขาย</div></div><div class="pcat">Sales</div></div>
+<div class="pb">
+<div><div class="ltag">ไฟล์ที่ต้องอัปโหลด</div><div class="ufiles"><span class="fc">Deal Summary</span><span class="fc">Prospect Behavior Notes</span></div></div>
+<div>
+<div class="ltag">พรอมต์</div>
+<div class="ptabs"><button class="tbn active" onclick="swTab(this,'t5en')">🇺🇸 English</button><button class="tbn" onclick="swTab(this,'t5th')">🇹🇭 ภาษาไทย</button></div>
+<div class="tc active" id="t5en"><div class="pbox" id="b5en">"Review this deal info and prospect behavior. Recommend the 2 best closing techniques (e.g. Summary Close, Trial Close, Scarcity Close) with a specific word-for-word script each. Flag any signals that suggest this prospect isn't ready to close yet."<button class="cpb" onclick="cp('b5en',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+<div class="tc" id="t5th"><div class="pbox th" id="b5th">"ตรวจสอบข้อมูลดีลและพฤติกรรม prospect นี้ แนะนำเทคนิคปิดการขาย 2 อันดับที่ดีที่สุด (เช่น Summary Close, Trial Close, Scarcity Close) พร้อมสคริปต์คำต่อคำสำหรับแต่ละเทคนิค และแจ้งสัญญาณใดๆ ที่บ่งชี้ว่า prospect ยังไม่พร้อมปิดดีล"<button class="cpb" onclick="cp('b5th',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+</div>
+<div class="ucb"><div class="uci">🔐</div><div class="uct"><strong>Use Case:</strong> ลูกค้าดูสินค้า 3 รอบแต่ไม่ตัดสินใจ → AI วิเคราะห์พฤติกรรมและแนะนำเทคนิคปิดที่เหมาะสมที่สุดพร้อมสคริปต์พร้อมใช้</div></div>
+<div class="tipb"><div class="tipt">เคล็ดลับการใช้งาน</div><ul class="tipl"><li>บันทึก "สัญญาณซื้อ" ของลูกค้าในบันทึกย่อ เช่น ถามเรื่องราคา, ถามเรื่อง delivery</li><li>ขอให้ AI ระบุ "red flags" ที่บ่งบอกว่าควรรอก่อน ไม่ใช่ push ให้ปิดเร็วเกินไป</li><li>ใช้ร่วมกับ Prompt #11 (Deal Risk Auditor) เพื่อประเมินดีลแบบรอบด้าน</li></ul></div>
+</div>
+</div>
+
+<!-- 6 -->
+<div class="pc cy" id="p6" data-cat="marketing" data-kw="value proposition ปรับ pitch ภาษาลูกค้า">
+<div class="ph"><div class="pn">06</div><div class="ptw"><div class="pen">Value Prop Tailoring</div><div class="pth">ปรับ Value Proposition ตามภาษาลูกค้า</div></div><div class="pcat">Marketing</div></div>
+<div class="pb">
+<div><div class="ltag">ไฟล์ที่ต้องอัปโหลด</div><div class="ufiles"><span class="fc">Product Docs</span><span class="fc">Prospect Company Profile</span></div></div>
+<div>
+<div class="ltag">พรอมต์</div>
+<div class="ptabs"><button class="tbn active" onclick="swTab(this,'t6en')">🇺🇸 English</button><button class="tbn" onclick="swTab(this,'t6th')">🇹🇭 ภาษาไทย</button></div>
+<div class="tc active" id="t6en"><div class="pbox" id="b6en">"Rewrite our value proposition using this prospect's industry language. Focus on their 3 most likely pain points and the benefits they'd care about most. Keep each version under 50 words. Write 3 variations: formal, casual, urgent."<button class="cpb" onclick="cp('b6en',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+<div class="tc" id="t6th"><div class="pbox th" id="b6th">"เขียน value proposition ของเราใหม่โดยใช้ภาษาอุตสาหกรรมของ prospect รายนี้ เน้นที่ pain point 3 อันดับที่น่าจะมีมากที่สุด และประโยชน์ที่พวกเขาสนใจมากที่สุด แต่ละเวอร์ชันต้องไม่เกิน 50 คำ เขียน 3 รูปแบบ: formal, casual, urgent"<button class="cpb" onclick="cp('b6th',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+</div>
+<div class="ucb"><div class="uci">✍️</div><div class="uct"><strong>Use Case:</strong> ปรับ pitch ให้เข้ากับลูกค้าแต่ละกลุ่ม เช่น นักลงทุน vs คนทั่วไป หรือ SME vs Enterprise ได้ภายในไม่กี่วินาที</div></div>
+<div class="tipb"><div class="tipt">เคล็ดลับการใช้งาน</div><ul class="tipl"><li>อัปโหลดหน้า "About Us" และ Annual Report ของบริษัทลูกค้าเพื่อเข้าใจภาษาที่พวกเขาใช้</li><li>ขอเวอร์ชัน LinkedIn post, email subject line, และ SMS แยกกัน</li><li>A/B test ระหว่าง formal vs casual กับกลุ่มลูกค้าจริงเพื่อดูว่าแบบไหน convert ดีกว่า</li></ul></div>
+</div>
+</div>
+
+<!-- 7 -->
+<div class="pc cc" id="p7" data-cat="sales" data-kw="follow-up sequence ติดตาม email">
+<div class="ph"><div class="pn">07</div><div class="ptw"><div class="pen">Follow-up Sequence Architect</div><div class="pth">ออกแบบลำดับติดตาม</div></div><div class="pcat">Sales</div></div>
+<div class="pb">
+<div><div class="ltag">ไฟล์ที่ต้องอัปโหลด</div><div class="ufiles"><span class="fc">Sent Proposal</span><span class="fc">Interaction History</span></div></div>
+<div>
+<div class="ltag">พรอมต์</div>
+<div class="ptabs"><button class="tbn active" onclick="swTab(this,'t7en')">🇺🇸 English</button><button class="tbn" onclick="swTab(this,'t7th')">🇹🇭 ภาษาไทย</button></div>
+<div class="tc active" id="t7en"><div class="pbox" id="b7en">"Build a 7-day follow-up plan for a prospect who received our proposal but went quiet. Write: Day 1 email, Day 3 message, Day 7 final email. Each touchpoint must add NEW value - not just 'just checking in.'"<button class="cpb" onclick="cp('b7en',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+<div class="tc" id="t7th"><div class="pbox th" id="b7th">"สร้างแผนติดตาม 7 วันสำหรับ prospect ที่ได้รับ proposal ของเราแล้วเงียบหายไป เขียน: email วันที่ 1, ข้อความวันที่ 3, email สุดท้ายวันที่ 7 แต่ละ touchpoint ต้องเพิ่มคุณค่าใหม่ — ไม่ใช่แค่ 'แค่ติดตามดูนะ'"<button class="cpb" onclick="cp('b7th',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+</div>
+<div class="ucb"><div class="uci">📧</div><div class="uct"><strong>Use Case:</strong> ส่งใบเสนอราคาแล้วลูกค้าเงียบ ใช้ sequence นี้ติดตามโดยเพิ่มคุณค่าทุกครั้ง เพิ่ม response rate ได้ 2-3 เท่า</div></div>
+<div class="tipb"><div class="tipt">เคล็ดลับการใช้งาน</div><ul class="tipl"><li>ขอให้ AI ระบุ "hook" ที่แตกต่างกันในแต่ละ touchpoint เช่น case study, industry news, free resource</li><li>ปรับ sequence เป็น 14 วันสำหรับดีลใหญ่ที่มี decision cycle ยาวกว่า</li><li>ขอ subject line ทางเลือก 3 แบบสำหรับแต่ละ email เพื่อ A/B test</li></ul></div>
+</div>
+</div>
+
+<!-- 8 -->
+<div class="pc cp" id="p8" data-cat="sales" data-kw="gatekeeper breakthrough ผู้ตัดสินใจ CEO">
+<div class="ph"><div class="pn">08</div><div class="ptw"><div class="pen">Gatekeeper Breakthrough</div><div class="pth">ผ่าน Gatekeeper ถึงผู้ตัดสินใจ</div></div><div class="pcat">Sales</div></div>
+<div class="pb">
+<div><div class="ltag">ไฟล์ที่ต้องอัปโหลด</div><div class="ufiles"><span class="fc">Company Info</span><span class="fc">Decision-Maker Details</span></div></div>
+<div>
+<div class="ltag">พรอมต์</div>
+<div class="ptabs"><button class="tbn active" onclick="swTab(this,'t8en')">🇺🇸 English</button><button class="tbn" onclick="swTab(this,'t8th')">🇹🇭 ภาษาไทย</button></div>
+<div class="tc active" id="t8en"><div class="pbox" id="b8en">"I need to reach [Decision Maker] at [Company]. Write 3 short scripts to get past a gatekeeper: one using a referral name-drop, one with a business-critical reason, one for cold email. Keep each under 6 sentences. Make it sound natural, not scripted."<button class="cpb" onclick="cp('b8en',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+<div class="tc" id="t8th"><div class="pbox th" id="b8th">"ฉันต้องการติดต่อ [ผู้ตัดสินใจ] ที่ [บริษัท] เขียนสคริปต์สั้น 3 แบบเพื่อผ่าน gatekeeper: แบบแรกใช้การอ้างชื่อผู้แนะนำ, แบบที่สองใช้เหตุผลที่สำคัญต่อธุรกิจ, แบบที่สามสำหรับ cold email แต่ละแบบต้องไม่เกิน 6 ประโยค และฟังดูเป็นธรรมชาติ ไม่ใช่อ่านสคริปต์"<button class="cpb" onclick="cp('b8th',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+</div>
+<div class="ucb"><div class="uci">🚪</div><div class="uct"><strong>Use Case:</strong> ต้องการเข้าถึง CEO/CFO ผ่านเลขาฯ หรือแผนกต้อนรับ ใช้สคริปต์ที่ฟังดูเป็นธรรมชาติและมีเหตุผลทางธุรกิจที่ชัดเจน</div></div>
+<div class="tipb"><div class="tipt">เคล็ดลับการใช้งาน</div><ul class="tipl"><li>แทนที่ [Decision Maker] และ [Company] ด้วยชื่อจริงก่อน copy ไปใช้</li><li>ขอให้ AI สร้างเวอร์ชัน LinkedIn DM เพิ่มเติม สำหรับการเข้าถึงแบบ digital</li><li>อัปโหลดข้อมูลบริษัทเพื่อให้ AI สร้าง "business-critical reason" ที่ตรงกับสถานการณ์จริง</li></ul></div>
+</div>
+</div>
+
+<!-- 9 -->
+<div class="pc cg" id="p9" data-cat="sales" data-kw="pricing ROI ราคา คุ้ม">
+<div class="ph"><div class="pn">09</div><div class="ptw"><div class="pen">Pricing Strategy Explainer</div><div class="pth">อธิบายราคาให้รู้สึกคุ้ม</div></div><div class="pcat">Sales</div></div>
+<div class="pb">
+<div><div class="ltag">ไฟล์ที่ต้องอัปโหลด</div><div class="ufiles"><span class="fc">Pricing Sheet</span><span class="fc">Customer Case Studies</span></div></div>
+<div>
+<div class="ltag">พรอมต์</div>
+<div class="ptabs"><button class="tbn active" onclick="swTab(this,'t9en')">🇺🇸 English</button><button class="tbn" onclick="swTab(this,'t9th')">🇹🇭 ภาษาไทย</button></div>
+<div class="tc active" id="t9en"><div class="pbox" id="b9en">"From my pricing and case study files, build a 5-point ROI justification script. For each pricing tier, use real numbers to show estimated return. Help me frame our price as an investment - and give each tier a clear payback period the buyer can visualize."<button class="cpb" onclick="cp('b9en',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+<div class="tc" id="t9th"><div class="pbox th" id="b9th">"จากไฟล์ pricing และ case study ของฉัน สร้างสคริปต์ ROI justification 5 ข้อ สำหรับแต่ละ pricing tier ให้ใช้ตัวเลขจริงเพื่อแสดงผลตอบแทนโดยประมาณ ช่วยฉัน frame ราคาของเราให้เป็นการลงทุน — และให้ระยะเวลาคืนทุนที่ชัดเจนสำหรับแต่ละ tier ที่ผู้ซื้อจินตนาการได้"<button class="cpb" onclick="cp('b9th',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+</div>
+<div class="ucb"><div class="uci">💰</div><div class="uct"><strong>Use Case:</strong> ลูกค้าบอก "แพง" → เซลล์อธิบาย ROI ด้วยตัวเลขจริงจาก case study ให้เห็นว่าคุ้มและมีระยะเวลาคืนทุนที่ชัดเจน</div></div>
+<div class="tipb"><div class="tipt">เคล็ดลับการใช้งาน</div><ul class="tipl"><li>ใส่ตัวเลขจาก case study ที่ใกล้เคียงกับ industry ของลูกค้ามากที่สุด</li><li>ขอให้ AI คำนวณ "cost of inaction" — ต้นทุนของการไม่ตัดสินใจซื้อ</li><li>สร้าง ROI calculator แบบ interactive โดยใช้ผลลัพธ์นี้เป็น template</li></ul></div>
+</div>
+</div>
+
+<!-- 10 -->
+<div class="pc cpk" id="p10" data-cat="sales" data-kw="roleplay simulator ซ้อมขาย pitch">
+<div class="ph"><div class="pn">10</div><div class="ptw"><div class="pen">Sales Roleplay Simulator</div><div class="pth">จำลองซ้อมขาย</div></div><div class="pcat">Sales</div></div>
+<div class="pb">
+<div><div class="ltag">ไฟล์ที่ต้องอัปโหลด</div><div class="ufiles"><span class="fc">Product Guide</span><span class="fc">Common Objections List</span></div></div>
+<div>
+<div class="ltag">พรอมต์</div>
+<div class="ptabs"><button class="tbn active" onclick="swTab(this,'t10en')">🇺🇸 English</button><button class="tbn" onclick="swTab(this,'t10th')">🇹🇭 ภาษาไทย</button></div>
+<div class="tc active" id="t10en"><div class="pbox" id="b10en">"Act as a skeptical B2B buyer in [Industry]. I'll pitch to you. After I finish, hit me with 3 realistic objections from my uploaded files. After 3 rounds, score me on: Clarity, Confidence, and Persuasion. Give specific improvement tips for each one."<button class="cpb" onclick="cp('b10en',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+<div class="tc" id="t10th"><div class="pbox th" id="b10th">"แสดงเป็นผู้ซื้อ B2B ที่ skeptical ใน [อุตสาหกรรม] ฉันจะ pitch ให้คุณฟัง หลังจากฉัน pitch เสร็จ ให้ยิงข้อโต้แย้งที่สมจริง 3 ข้อจากไฟล์ที่ฉันอัปโหลด หลัง 3 รอบ ให้คะแนนฉันใน: ความชัดเจน, ความมั่นใจ, และการโน้มน้าวใจ พร้อมเคล็ดลับปรับปรุงเฉพาะสำหรับแต่ละด้าน"<button class="cpb" onclick="cp('b10th',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+</div>
+<div class="ucb"><div class="uci">🎭</div><div class="uct"><strong>Use Case:</strong> เซลล์ใหม่ซ้อม pitch กับ AI ก่อนเจอลูกค้าจริง ได้คะแนนและ feedback แบบ personalized ช่วยลด anxiety และเพิ่ม conversion rate</div></div>
+<div class="tipb"><div class="tipt">เคล็ดลับการใช้งาน</div><ul class="tipl"><li>แทนที่ [Industry] ด้วยอุตสาหกรรมจริงของลูกค้าที่จะพบ เช่น "Healthcare", "Manufacturing"</li><li>ซ้อมอย่างน้อย 3 รอบก่อนนัดจริง เพื่อให้คำตอบโต้แย้งเป็นธรรมชาติ</li><li>ขอให้ AI เพิ่มความยากขึ้นในแต่ละรอบ เพื่อเตรียมรับมือสถานการณ์ที่ท้าทายที่สุด</li></ul></div>
+</div>
+</div>
+
+<!-- 11 -->
+<div class="pc co" id="p11" data-cat="strategy" data-kw="deal risk audit ความเสี่ยง pipeline">
+<div class="ph"><div class="pn">11</div><div class="ptw"><div class="pen">Deal Risk Auditor</div><div class="pth">ตรวจความเสี่ยงดีล</div></div><div class="pcat">Strategy</div></div>
+<div class="pb">
+<div><div class="ltag">ไฟล์ที่ต้องอัปโหลด</div><div class="ufiles"><span class="fc">CRM Notes</span><span class="fc">Deal History</span><span class="fc">Lost Deal Reports</span></div></div>
+<div>
+<div class="ltag">พรอมต์</div>
+<div class="ptabs"><button class="tbn active" onclick="swTab(this,'t11en')">🇺🇸 English</button><button class="tbn" onclick="swTab(this,'t11th')">🇹🇭 ภาษาไทย</button></div>
+<div class="tc active" id="t11en"><div class="pbox" id="b11en">"Analyze my deal history and CRM notes. Identify the top 5 Red Flag patterns that predict a deal will go cold or be lost. For each red flag, give me one early action I can take to course-correct before it's too late to save the deal."<button class="cpb" onclick="cp('b11en',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+<div class="tc" id="t11th"><div class="pbox th" id="b11th">"วิเคราะห์ประวัติดีลและบันทึก CRM ของฉัน ระบุรูปแบบ Red Flag 5 อันดับแรกที่ทำนายว่าดีลจะเย็นลงหรือสูญเสีย สำหรับแต่ละ red flag ให้การกระทำล่วงหน้าหนึ่งอย่างที่ฉันทำได้เพื่อแก้ไขทิศทาง ก่อนที่จะสายเกินไปที่จะช่วยดีล"<button class="cpb" onclick="cp('b11th',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+</div>
+<div class="ucb"><div class="uci">🚨</div><div class="uct"><strong>Use Case:</strong> ตรวจสอบ pipeline ว่าดีลไหนมีสัญญาณอันตราย แก้ไขก่อนเสียดีล ใช้ใน weekly sales review เพื่อ prioritize ดีลที่ต้องการความสนใจเร่งด่วน</div></div>
+<div class="tipb"><div class="tipt">เคล็ดลับการใช้งาน</div><ul class="tipl"><li>อัปโหลด "lost deal analysis" จากปีที่ผ่านมาเพื่อให้ AI เรียนรู้ pattern จริง</li><li>ขอให้ AI จัดอันดับดีลปัจจุบันตาม "risk score" เพื่อ prioritize การดูแล</li><li>ใช้ร่วมกับ Prompt #5 (Closing Technique) สำหรับดีลที่มี risk สูง</li></ul></div>
+</div>
+</div>
+
+<!-- 12 -->
+<div class="pc cy" id="p12" data-cat="marketing" data-kw="social proof case study เคส เรื่องเล่า">
+<div class="ph"><div class="pn">12</div><div class="ptw"><div class="pen">Social Proof Storyteller</div><div class="pth">เล่าเคสลูกค้าให้น่าสนใจ</div></div><div class="pcat">Marketing</div></div>
+<div class="pb">
+<div><div class="ltag">ไฟล์ที่ต้องอัปโหลด</div><div class="ufiles"><span class="fc">Customer Success Story</span><span class="fc">Case Study</span></div></div>
+<div>
+<div class="ltag">พรอมต์</div>
+<div class="ptabs"><button class="tbn active" onclick="swTab(this,'t12en')">🇺🇸 English</button><button class="tbn" onclick="swTab(this,'t12th')">🇹🇭 ภาษาไทย</button></div>
+<div class="tc active" id="t12en"><div class="pbox" id="b12en">"Rewrite this case study as a 3-part mini-story: (1) Problem they faced, (2) How we solved it, (3) Result with real numbers. Keep it under 100 words. Give me 3 versions: one for email, one for LinkedIn, one for a live sales call."<button class="cpb" onclick="cp('b12en',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+<div class="tc" id="t12th"><div class="pbox th" id="b12th">"เขียน case study นี้ใหม่เป็นมินิสตอรี่ 3 ส่วน: (1) ปัญหาที่พวกเขาเผชิญ, (2) เราแก้ปัญหาอย่างไร, (3) ผลลัพธ์พร้อมตัวเลขจริง ให้ไม่เกิน 100 คำ เขียน 3 เวอร์ชัน: หนึ่งสำหรับ email, หนึ่งสำหรับ LinkedIn, หนึ่งสำหรับการโทรขายสด"<button class="cpb" onclick="cp('b12th',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+</div>
+<div class="ucb"><div class="uci">📖</div><div class="uct"><strong>Use Case:</strong> เปลี่ยน case study แห้งๆ ให้เป็นเรื่องเล่าน่าสนใจใช้ได้ทุกช่องทาง ทั้ง email, LinkedIn, และระหว่างการโทรขาย</div></div>
+<div class="tipb"><div class="tipt">เคล็ดลับการใช้งาน</div><ul class="tipl"><li>ขอให้ AI เน้น "ตัวเลขที่น่าประทับใจ" เช่น ลดต้นทุน 40%, เพิ่มรายได้ 3 เท่า</li><li>สร้าง library ของ mini-stories แยกตาม industry เพื่อใช้ได้ทันทีตามสถานการณ์</li><li>ขอเวอร์ชัน "ไม่เปิดเผยชื่อบริษัท" สำหรับกรณีที่ลูกค้าไม่อนุญาตให้เปิดเผย</li></ul></div>
+</div>
+</div>
+
+<!-- 13 -->
+<div class="pc cc" id="p13" data-cat="strategy" data-kw="executive summary C-suite CEO สรุป">
+<div class="ph"><div class="pn">13</div><div class="ptw"><div class="pen">Executive Summary for C-Suite</div><div class="pth">สรุปสำหรับผู้บริหาร</div></div><div class="pcat">Strategy</div></div>
+<div class="pb">
+<div><div class="ltag">ไฟล์ที่ต้องอัปโหลด</div><div class="ufiles"><span class="fc">Full Proposal (10-20 pages)</span></div></div>
+<div>
+<div class="ltag">พรอมต์</div>
+<div class="ptabs"><button class="tbn active" onclick="swTab(this,'t13en')">🇺🇸 English</button><button class="tbn" onclick="swTab(this,'t13th')">🇹🇭 ภาษาไทย</button></div>
+<div class="tc active" id="t13en"><div class="pbox" id="b13en">"Summarize this proposal into a 5-bullet brief for a CEO or VP audience. Plain language only. Each bullet = one business outcome they care about. End with one clear next step and one sentence on why acting now beats waiting 30 days."<button class="cpb" onclick="cp('b13en',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+<div class="tc" id="t13th"><div class="pbox th" id="b13th">"สรุป proposal นี้เป็นบทสรุป 5 bullet สำหรับกลุ่มเป้าหมาย CEO หรือ VP ใช้ภาษาเรียบง่ายเท่านั้น แต่ละ bullet = ผลลัพธ์ทางธุรกิจหนึ่งอย่างที่พวกเขาสนใจ จบด้วย next step ที่ชัดเจนหนึ่งข้อ และประโยคหนึ่งที่อธิบายว่าทำไมการตัดสินใจตอนนี้ถึงดีกว่ารอ 30 วัน"<button class="cpb" onclick="cp('b13th',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+</div>
+<div class="ucb"><div class="uci">👔</div><div class="uct"><strong>Use Case:</strong> ส่งสรุป 5 ข้อให้ CEO ตัดสินใจเร็วแทนอ่าน proposal 20 หน้า เพิ่มอัตราการตอบกลับจากผู้บริหารได้อย่างมาก</div></div>
+<div class="tipb"><div class="tipt">เคล็ดลับการใช้งาน</div><ul class="tipl"><li>ขอให้ AI ระบุ "ความเสี่ยงของการไม่ตัดสินใจ" ในแต่ละ bullet เพื่อสร้าง urgency</li><li>ปรับ next step ให้เป็น action ที่เล็กและง่าย เช่น "นัด 15 นาที" แทน "ลงนามสัญญา"</li><li>ขอเวอร์ชัน email subject line ที่ดึงดูดใจสำหรับส่ง executive summary นี้</li></ul></div>
+</div>
+</div>
+
+<!-- 14 -->
+<div class="pc cp" id="p14" data-cat="sales" data-kw="upsell cross-sell ขายเพิ่ม ประวัติซื้อ">
+<div class="ph"><div class="pn">14</div><div class="ptw"><div class="pen">Upsell / Cross-Sell Finder</div><div class="pth">หาโอกาสขายเพิ่ม</div></div><div class="pcat">Sales</div></div>
+<div class="pb">
+<div><div class="ltag">ไฟล์ที่ต้องอัปโหลด</div><div class="ufiles"><span class="fc">Customer Purchase History</span><span class="fc">Product Catalog</span></div></div>
+<div>
+<div class="ltag">พรอมต์</div>
+<div class="ptabs"><button class="tbn active" onclick="swTab(this,'t14en')">🇺🇸 English</button><button class="tbn" onclick="swTab(this,'t14th')">🇹🇭 ภาษาไทย</button></div>
+<div class="tc active" id="t14en"><div class="pbox" id="b14en">"From this customer's order history, find the top 3 upsell or cross-sell opportunities. For each one, write a conversation starter that feels genuinely helpful - not pushy. Also flag any customers in my list showing strong buying signals right now."<button class="cpb" onclick="cp('b14en',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+<div class="tc" id="t14th"><div class="pbox th" id="b14th">"จากประวัติคำสั่งซื้อของลูกค้ารายนี้ ค้นหาโอกาส upsell หรือ cross-sell 3 อันดับแรก สำหรับแต่ละโอกาส เขียน conversation starter ที่รู้สึกเป็นประโยชน์จริงๆ — ไม่ใช่การ push ขาย และแจ้งลูกค้าใดในรายการที่แสดงสัญญาณซื้อที่แข็งแกร่งในตอนนี้"<button class="cpb" onclick="cp('b14th',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+</div>
+<div class="ucb"><div class="uci">📈</div><div class="uct"><strong>Use Case:</strong> ดูประวัติซื้อของลูกค้าเ
+ก่า แล้วหาโอกาสเสนอสินค้า/บริการเพิ่มที่ตรงความต้องการโดยไม่รู้สึกถูก push</div></div>
+<div class="tipb"><div class="tipt">เคล็ดลับการใช้งาน</div><ul class="tipl"><li>อัปโหลดประวัติซื้อย้อนหลัง 12 เดือน เพื่อให้ AI เห็น pattern ที่ชัดเจน</li><li>ขอให้ AI จัดอันดับลูกค้าตาม "likelihood to buy" เพื่อ prioritize การติดต่อ</li><li>ใช้ conversation starter ที่ AI สร้างเป็น template สำหรับทีม CS ด้วย</li></ul></div>
+</div>
+</div>
+
+<!-- 15 -->
+<div class="pc cg" id="p15" data-cat="strategy" data-kw="post-sale handover ส่งมอบ CS onboarding">
+<div class="ph"><div class="pn">15</div><div class="ptw"><div class="pen">Post-Sale Handover</div><div class="pth">ส่งมอบให้ทีม CS</div></div><div class="pcat">Strategy</div></div>
+<div class="pb">
+<div><div class="ltag">ไฟล์ที่ต้องอัปโหลด</div><div class="ufiles"><span class="fc">Sales Notes</span><span class="fc">Contract</span><span class="fc">Onboarding Docs</span></div></div>
+<div>
+<div class="ltag">พรอมต์</div>
+<div class="ptabs"><button class="tbn active" onclick="swTab(this,'t15en')">🇺🇸 English</button><button class="tbn" onclick="swTab(this,'t15th')">🇹🇭 ภาษาไทย</button></div>
+<div class="tc active" id="t15en"><div class="pbox" id="b15en">"Create a structured handover brief for the Customer Success team from my files. Include: client goals, key concerns, promises made during the sale, recommended first 30-day steps, and 3 potential risks to watch. Keep it scannable - use bullet points."<button class="cpb" onclick="cp('b15en',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+<div class="tc" id="t15th"><div class="pbox th" id="b15th">"สร้างบทสรุปการส่งมอบที่มีโครงสร้างสำหรับทีม Customer Success จากไฟล์ของฉัน รวมถึง: เป้าหมายของลูกค้า, ความกังวลหลัก, สัญญาที่ให้ไว้ระหว่างการขาย, ขั้นตอนที่แนะนำใน 30 วันแรก, และความเสี่ยงที่อาจเกิดขึ้น 3 ข้อที่ต้องติดตาม ให้อ่านง่าย — ใช้ bullet points"<button class="cpb" onclick="cp('b15th',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span></button></div></div>
+</div>
+<div class="ucb"><div class="uci">🤝</div><div class="uct"><strong>Use Case:</strong> ปิดดีลแล้วส่งต่อให้ทีม CS ได้ครบถ้วนไม่ตกหล่น ลดปัญหา "สิ่งที่เซลล์สัญญาแต่ CS ไม่รู้" ที่ทำให้ลูกค้าไม่พอใจ</div></div>
+<div class="tipb"><div class="tipt">เคล็ดลับการใช้งาน</div><ul class="tipl"><li>อัปโหลด recording หรือ transcript ของ closing call เพื่อให้ AI จับ "promises" ที่พูดไว้</li><li>ขอให้ AI สร้าง "success metrics" ที่ลูกค้าคาดหวัง เพื่อให้ CS ติดตามผลได้</li><li>ใช้เป็น template มาตรฐานของทีมเพื่อให้ทุก handover มีคุณภาพเท่ากัน</li></ul></div>
+</div>
+</div>
+
+</div><!-- end pg -->
+</div>
+</section>
+
+<div class="div"></div>
+
+<!-- PRO TIPS -->
+<section class="sec" id="protips">
+<div class="wrap">
+<div class="sh">
+<div class="stag">Pro Tips</div>
+<h2 class="stitle">เคล็ดลับระดับมือโปร</h2>
+<p class="sdesc">เทคนิคที่ทำให้ได้ผลลัพธ์จาก NotebookLM ดีขึ้น 10 เท่า</p>
+</div>
+<div class="ptg">
+<div class="ptc"><div class="ptic">🗂️</div><h3>แยก Notebook ตามโปรเจกต์</h3><p>สร้าง Notebook แยกสำหรับลูกค้าแต่ละราย หรือแต่ละแคมเปญ เพื่อให้ AI มีบริบทที่ชัดเจนและไม่ปนกัน ผลลัพธ์จะแม่นยำกว่ามาก</p></div>
+<div class="ptc"><div class="ptic">📄</div><h3>คุณภาพไฟล์ = คุณภาพผลลัพธ์</h3><p>ยิ่งไฟล์ที่อัปโหลดมีข้อมูลครบและชัดเจนมากเท่าไหร่ AI จะตอบได้ดีขึ้นเท่านั้น ใช้เอกสารที่อัปเดตล่าสุดเสมอ</p></div>
+<div class="ptc"><div class="ptic">🔄</div><h3>Iterate ด้วย Follow-up</h3><p>อย่าหยุดที่คำตอบแรก ถามต่อเพื่อปรับแต่ง เช่น "ทำให้สั้นลง", "เพิ่มตัวเลข ROI", "เขียนในโทนที่เป็นกันเองกว่านี้"</p></div>
+<div class="ptc"><div class="ptic">🎯</div><h3>ระบุ Context ให้ชัด</h3><p>ก่อน paste พรอมต์ ให้บอก AI ก่อนว่า "ฉันเป็นเซลล์ B2B ในอุตสาหกรรม [X] กำลังคุยกับลูกค้าที่ [Y]" เพื่อให้ผลลัพธ์ตรงบริบทมากขึ้น</p></div>
+<div class="ptc"><div class="ptic">📊</div><h3>ขอ Format ที่ใช้งานได้ทันที</h3><p>ระบุ format ที่ต้องการในพรอมต์ เช่น "ตาราง", "bullet points", "script แบบ Q&A" เพื่อให้ copy ไปใช้ได้เลยโดยไม่ต้องแก้ไข</p></div>
+<div class="ptc"><div class="ptic">🔗</div><h3>Combine หลาย Prompt</h3><p>ใช้ผลลัพธ์จาก Prompt หนึ่งเป็น input ของอีก Prompt เช่น ใช้ Battlecard (#2) เพื่อเสริม Discovery Script (#3) ให้ตรงกับคู่แข่งที่ลูกค้าสนใจ</p></div>
+</div>
+</div>
+</section>
+
+<div class="div"></div>
+
+<!-- BONUS -->
+<section class="sec" id="bonus">
+<div class="wrap">
+<div class="sh">
+<div class="stag">Bonus Features</div>
+<h2 class="stitle">ฟีเจอร์โบนัส</h2>
+<p class="sdesc">ฟีเจอร์พิเศษของ NotebookLM ที่คนส่วนใหญ่ยังไม่รู้จัก</p>
+</div>
+<div class="bog">
+<div class="boc">
+<div class="boh">
+<h3>🎙️ Audio Overview</h3>
+<p>เปลี่ยนเอกสารทั้งหมดให้เป็น Podcast สรุปอัตโนมัติ</p>
+</div>
+<div class="bob">
+<div class="bos">
+<div class="bost"><div class="bosn">1</div><p>อัปโหลดเอกสารทั้งหมดที่ต้องการสรุปลงใน Notebook</p></div>
+<div class="bost"><div class="bosn">2</div><p>คลิก "Audio Overview" ในแถบด้านขวาของ NotebookLM</p></div>
+<div class="bost"><div class="bosn">3</div><p>รอ 1-2 นาที ได้ podcast สรุปแบบ 2 คนคุยกัน ยาว 5-10 นาที</p></div>
+<div class="bost"><div class="bosn">4</div><p><strong style="color:var(--cyan)">Use Case สำหรับ Sales:</strong> ฟังสรุปข้อมูลลูกค้าระหว่างขับรถไปนัด แทนการอ่านเอกสาร 20 หน้า</p></div>
+</div>
+</div>
+</div>
+<div class="boc">
+<div class="boh">
+<h3>🗺️ Mind Map Mode</h3>
+<p>สร้าง Mind Map จากเอกสารอัตโนมัติด้วย AI</p>
+</div>
+<div class="bob">
+<div class="bos">
+<div class="bost"><div class="bosn">1</div><p>อัปโหลดเอกสารที่ต้องการ map ความสัมพันธ์</p></div>
+<div class="bost"><div class="bosn">2</div><p>พิมพ์ใน Chat: "Create a mind map of the key concepts and their relationships from my documents"</p></div>
+<div class="bost"><div class="bosn">3</div><p>AI จะสร้าง mind map แบบ text ที่สามารถ copy ไปใส่ใน Miro, FigJam หรือ XMind ได้</p></div>
+<div class="bost"><div class="bosn">4</div><p><strong style="color:var(--cyan)">Use Case สำหรับ Marketing:</strong> Map ความสัมพันธ์ระหว่าง buyer journey, touchpoints, และ content ที่ต้องสร้าง</p></div>
+</div>
+</div>
+</div>
+<div class="boc">
+<div class="boh">
+<h3>🔍 Deep Research Mode</h3>
+<p>ถามคำถามเชิงลึกข้ามเอกสารหลายชิ้นพร้อมกัน</p>
+</div>
+<div class="bob">
+<div class="bos">
+<div class="bost"><div class="bosn">1</div><p>อัปโหลดเอกสารหลายชิ้นที่เกี่ยวข้องกัน เช่น proposal, meeting notes, email threads</p></div>
+<div class="bost"><div class="bosn">2</div><p>ถามคำถามที่ต้องการข้อมูลจากหลายแหล่ง เช่น "What are the contradictions between what we promised and what's in the contract?"</p></div>
+<div class="bost"><div class="bosn">3</div><p>AI จะ cross-reference ข้อมูลจากทุกเอกสารและให้คำตอบพร้อม citation</p></div>
+<div class="bost"><div class="bosn">4</div><p><strong style="color:var(--cyan)">Use Case:</strong> ตรวจสอบความสอดคล้องระหว่างสิ่งที่ขายไปกับสิ่งที่ deliver ได้จริง</p></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="wrap">
+<div class="flogo">NotebookLM Prompts</div>
+<p>15 Power Prompts สำหรับทีม Sales &amp; Marketing | Dark Theme Edition</p>
+<p style="margin-top:8px;font-size:.8rem">สร้างด้วย ❤️ เพื่อทีม Sales &amp; Marketing ไทย | notebooklm.google.com</p>
+</div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="bt" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const p=document.getElementById('prog');
+  const s=document.documentElement.scrollTop;
+  const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  p.style.width=(s/h*100)+'%';
+  const bt=document.getElementById('backTop');
+  bt.classList.toggle('vis',s>300);
+});
+
+// Tab switching
+function swTab(btn,id){
+  const wrap=btn.closest('.pb').querySelector('.ptabs');
+  wrap.querySelectorAll('.tbn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const parent=btn.closest('div');
+  // find all tc siblings
+  const allTc=btn.closest('.pb').querySelectorAll('.tc');
+  allTc.forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// Copy prompt
+function cp(id,btn){
+  const el=document.getElementById(id);
+  // Get text without the button text
+  const clone=el.cloneNode(true);
+  clone.querySelectorAll('.cpb').forEach(b=>b.remove());
+  const text=clone.innerText.trim();
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.classList.add('copied');
+    btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Copied!</span>';
+    setTimeout(()=>{
+      btn.classList.remove('copied');
+      btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Copy</span>';
+    },2000);
+  });
+}
+
+// Filter
+function filterAll(btn){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('searchInput').value='';
+  document.querySelectorAll('.pc').forEach(c=>c.style.display='');
+}
+function filterCat(cat,btn){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('searchInput').value='';
+  document.querySelectorAll('.pc').forEach(c=>{
+    c.style.display=c.dataset.cat===cat?'':'none';
+  });
+}
+function filterPrompts(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.fb')[0].classList.add('active');
+  document.querySelectorAll('.pc').forEach(c=>{
+    const kw=(c.dataset.kw||'').toLowerCase();
+    const title=c.querySelector('.pen')?.textContent.toLowerCase()||'';
+    const titleTh=c.querySelector('.pth')?.textContent.toLowerCase()||'';
+    c.style.display=(kw.includes(q)||title.includes(q)||titleTh.includes(q))?'':'none';
+  });
+}
+</script>
+</body>
+</html>
